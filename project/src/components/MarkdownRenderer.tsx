@@ -41,18 +41,18 @@ function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   };
 
   return (
-    <div className="my-3 rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-      <div className="flex items-center justify-between px-4 py-2 bg-slate-800/80 border-b border-slate-700/50">
-        <span className="text-xs font-medium text-slate-400 uppercase tracking-wide">{lang}</span>
+    <div className="my-3 rounded-xl overflow-hidden border border-violet-500/20 bg-slate-950">
+      <div className="flex items-center justify-between px-4 py-2 bg-slate-900/80 border-b border-violet-500/20">
+        <span className="text-xs font-medium text-violet-200 uppercase tracking-wide">{lang}</span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+          className="flex items-center gap-1.5 text-xs text-violet-200 hover:text-white transition-colors"
         >
           {copied ? 'Copied!' : 'Copy'}
         </button>
       </div>
       <pre className="p-4 overflow-x-auto text-sm leading-relaxed">
-        <code className="text-slate-100 font-mono">{code}</code>
+        <code className="text-violet-50 font-mono">{code}</code>
       </pre>
     </div>
   );
@@ -71,17 +71,17 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       parts.push(text.slice(lastIndex, match.index));
     }
     if (match[2]) {
-      parts.push(<strong key={`${keyPrefix}-b-${i}`} className="font-semibold text-slate-900">{match[2]}</strong>);
+      parts.push(<strong key={`${keyPrefix}-b-${i}`} className="font-semibold text-violet-50">{match[2]}</strong>);
     } else if (match[3]) {
       parts.push(
-        <code key={`${keyPrefix}-c-${i}`} className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[0.85em] font-mono">
+        <code key={`${keyPrefix}-c-${i}`} className="px-1.5 py-0.5 rounded-md bg-violet-500/10 text-violet-100 text-[0.85em] font-mono">
           {match[3]}
         </code>
       );
     } else if (match[4] && match[5]) {
       parts.push(
         <a key={`${keyPrefix}-a-${i}`} href={match[5]} target="_blank" rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          className="text-violet-300 hover:text-violet-200 underline underline-offset-2">
           {match[4]}
         </a>
       );
@@ -106,13 +106,13 @@ function renderTextBlock(text: string, keyPrefix: string): React.ReactNode[] {
     if (listItems.length > 0 && listType) {
       if (listType === 'ul') {
         blocks.push(
-          <ul key={`${keyPrefix}-ul-${i++}`} className="my-2 space-y-1 pl-5 list-disc text-slate-700">
+          <ul key={`${keyPrefix}-ul-${i++}`} className="my-2 space-y-1 pl-5 list-disc text-violet-100/90">
             {listItems.map((item, idx) => <li key={idx}>{renderInline(item, `${keyPrefix}-li-${idx}`)}</li>)}
           </ul>
         );
       } else {
         blocks.push(
-          <ol key={`${keyPrefix}-ol-${i++}`} className="my-2 space-y-1 pl-5 list-decimal text-slate-700">
+          <ol key={`${keyPrefix}-ol-${i++}`} className="my-2 space-y-1 pl-5 list-decimal text-violet-100/90">
             {listItems.map((item, idx) => <li key={idx}>{renderInline(item, `${keyPrefix}-li-${idx}`)}</li>)}
           </ol>
         );
@@ -150,7 +150,7 @@ function renderTextBlock(text: string, keyPrefix: string): React.ReactNode[] {
         4: 'text-sm font-semibold mt-2 mb-1',
       };
       blocks.push(
-        <div key={`${keyPrefix}-h-${i++}`} className={`${sizes[level]} text-slate-900`}>
+        <div key={`${keyPrefix}-h-${i++}`} className={`${sizes[level]} text-violet-50`}>
           {renderInline(headingMatch[2], `${keyPrefix}-h-${i}`)}
         </div>
       );
@@ -158,7 +158,7 @@ function renderTextBlock(text: string, keyPrefix: string): React.ReactNode[] {
       // skip empty lines between blocks
     } else {
       blocks.push(
-        <p key={`${keyPrefix}-p-${i++}`} className="my-1.5 text-slate-700 leading-relaxed">
+        <p key={`${keyPrefix}-p-${i++}`} className="my-1.5 text-violet-100/90 leading-relaxed">
           {renderInline(line, `${keyPrefix}-p-${i}`)}
         </p>
       );
